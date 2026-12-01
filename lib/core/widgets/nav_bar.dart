@@ -60,7 +60,7 @@ class AppNavBar extends StatelessWidget {
                                     ? FontWeight.w700
                                     : FontWeight.w500,
                                 color: i == index
-                                    ? AppColors.celadonDeep
+                                    ? AppColors.hinoki
                                     : AppColors.muted,
                               ),
                             ),

@@ -51,7 +51,7 @@ class _ResidentHomePageState extends State<ResidentHomePage> {
                   ),
                 ),
                 const CircleAvatar(
-                  backgroundColor: AppColors.apricot,
+                  backgroundColor: AppColors.warning,
                   foregroundColor: AppColors.ink,
                   child: Icon(Icons.person_rounded),
                 ),
@@ -77,7 +77,7 @@ class _ResidentHomePageState extends State<ResidentHomePage> {
                         child: FilledButton.icon(
                           style: FilledButton.styleFrom(
                               backgroundColor: Colors.white,
-                              foregroundColor: AppColors.celadonDeep),
+                              foregroundColor: AppColors.hinoki),
                           onPressed: () => openCreateReport(context),
                           icon: const Icon(Icons.add_rounded),
                           label: const Text('Buat Laporan'),

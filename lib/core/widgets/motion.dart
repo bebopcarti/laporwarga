@@ -108,11 +108,11 @@ class _GradientPainter extends CustomPainter {
     void orb(Offset center, double r, Color color) =>
         canvas.drawCircle(center, r, Paint()..color = color);
     orb(Offset(size.width * (0.92 - t * 0.08), size.height * (0.12 + t * 0.14)),
-        54, AppColors.apricot.withValues(alpha: 0.24));
+        54, AppColors.warning.withValues(alpha: 0.24));
     orb(Offset(size.width * (0.80 + t * 0.10), size.height * (0.95 - t * 0.12)),
-        38, AppColors.mint.withValues(alpha: 0.22));
+        38, AppColors.danger.withValues(alpha: 0.22));
     orb(Offset(size.width * (0.99 - t * 0.04), size.height * (0.62 - t * 0.10)),
-        22, AppColors.coral.withValues(alpha: 0.30));
+        22, AppColors.ink.withValues(alpha: 0.30));
   }
 
   @override

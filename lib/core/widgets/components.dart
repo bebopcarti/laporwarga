@@ -339,7 +339,7 @@ class NoticeBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ink = warning ? const Color(0xFF914C43) : AppColors.celadonDeep;
+    final ink = warning ? const Color(0xFF914C43) : AppColors.hinoki;
     return Semantics(
       liveRegion: warning,
       child: Container(

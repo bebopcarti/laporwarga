@@ -53,28 +53,28 @@ extension StatusVisual on ReportStatus {
 
   ({Color fill, Color ink}) get tone => switch (this) {
         ReportStatus.draft => (
-            fill: const Color(0xFFE9ECE9),
-            ink: const Color(0xFF4B554F)
+            fill: const Color(0xFFEDE8DF),
+            ink: const Color(0xFF5C5346)
           ),
         ReportStatus.submitted => (
-            fill: const Color(0xFFDFEDF5),
-            ink: const Color(0xFF245777)
+            fill: const Color(0xFFF3E5E8),
+            ink: const Color(0xFF6E2635)
           ),
         ReportStatus.reviewing => (
-            fill: const Color(0xFFF8F0E4),
-            ink: const Color(0xFF805A2B)
+            fill: const Color(0xFFFAEDE9),
+            ink: const Color(0xFF9E4758)
           ),
         ReportStatus.inProgress => (
-            fill: const Color(0xFFFFEBD6),
-            ink: const Color(0xFF86501B)
+            fill: const Color(0xFFFAEDE9),
+            ink: const Color(0xFF9E4758)
           ),
         ReportStatus.resolved => (
-            fill: const Color(0xFFE0F1E8),
-            ink: const Color(0xFF2F5F4E)
+            fill: const Color(0xFFE6EDF2),
+            ink: const Color(0xFF3F5668)
           ),
         ReportStatus.rejected => (
-            fill: const Color(0xFFF7EAE7),
-            ink: const Color(0xFF914C43)
+            fill: const Color(0xFFEBE4E6),
+            ink: const Color(0xFF42141E)
           ),
       };
 }
