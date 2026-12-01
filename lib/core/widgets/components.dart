@@ -461,3 +461,64 @@ class FilterMenu<T> extends StatelessWidget {
         ),
       );
 }
+
+class AffectedButton extends StatelessWidget {
+  const AffectedButton({
+    super.key,
+    required this.supported,
+    required this.count,
+    required this.onTap,
+    this.compact = false,
+  });
+
+  final bool supported;
+  final int count;
+  final VoidCallback onTap;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    final activeBg = AppColors.hinoki;
+    final idleBg = AppColors.hinoki.withValues(alpha: 0.08);
+    final fg = supported ? Colors.white : AppColors.hinoki;
+
+    return Material(
+      color: supported ? activeBg : idleBg,
+      borderRadius: BorderRadius.circular(12),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: compact ? 10 : 14,
+            vertical: compact ? 7 : 11,
+          ),
+          child: Row(
+            mainAxisSize: compact ? MainAxisSize.min : MainAxisSize.max,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                supported
+                    ? Icons.front_hand_rounded
+                    : Icons.front_hand_outlined,
+                size: compact ? 15 : 18,
+                color: fg,
+              ),
+              const SizedBox(width: 6),
+              Text(
+                supported
+                    ? 'Terdampak ($count warga)'
+                    : 'Saya Juga Terdampak ($count)',
+                style: TextStyle(
+                  fontSize: compact ? 12 : 13.5,
+                  fontWeight: FontWeight.w700,
+                  color: fg,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
