@@ -1,0 +1,57 @@
+# LaporWarga (UI + logic)
+
+Semua halaman dan logic Flutter. Backend, AI, dan foto asli **belum** tersambung: datanya tiruan di memori.
+
+## Menjalankan (Flutter 3.35 atau lebih baru)
+
+    flutter create . --platforms=android --project-name laporwarga
+    flutter pub get
+    flutter run
+
+`flutter create` hanya menambahkan folder Android yang belum ada.
+
+Akun demo (kata sandi `demo123`): `warga@demo.id` dan `admin@demo.id`.
+Data kembali ke awal setiap aplikasi ditutup penuh.
+
+## Halaman
+
+- Umum: Splash, Login, Daftar, Profil, Informasi Privasi
+- Warga: Beranda, Daftar Laporan, Buat/Edit Draft, Periksa Laporan (Review AI), Terkirim, Detail + Timeline
+- Pengurus: Ringkasan, Antrean, Tindak Lanjut, Riwayat
+
+## Struktur
+
+    lib/core       tema, widget, animasi
+    lib/data       model, kontrak repository/service, versi tiruan
+    lib/state      controller dan AppDependencies
+    lib/features   halaman
+
+## Menyambungkan backend nanti
+
+Buat implementasi baru, lalu ganti di `lib/state/app_scope.dart`.
+
+| Kontrak | Versi tiruan | Penggantinya |
+|---|---|---|
+| AuthRepository | MockAuthRepository | Supabase Auth + tabel profiles |
+| ReportRepository | MockReportRepository | Postgres, Storage, RLS |
+| AiService | MockAiService | Edge Function analyze-report (Gemini) |
+| PhotoService | DemoPhotoService | image_picker + kompresi |
+
+## Sisa pekerjaan
+
+- [ ] `SupabaseAuthRepository`, termasuk memulihkan sesi saat app dibuka
+- [ ] `SupabaseReportRepository`, tabel, trigger timeline, kode laporan dibuat server
+- [ ] RLS dan bucket privat, lalu uji akses lintas community
+- [ ] Pagination di server (sekarang hanya dibatasi di tampilan)
+- [ ] Foto asli: kamera/galeri, kompresi, upload, progress, signed URL
+- [ ] Edge Function AI: validasi JSON, rate limit, analisis foto
+- [ ] Simpan preferensi (latar bergerak, notifikasi)
+- [ ] Bahasa Indonesia untuk dialog bawaan (`flutter_localizations`)
+- [ ] Ikon aplikasi, nama paket, signing, build APK
+- [ ] Uji di HP asli (`flutter run --profile`), uji T-01 s.d. T-12
+
+Catatan: aturan akses di versi tiruan hanya contoh. Keamanan sebenarnya harus ditegakkan RLS.
+
+## Font
+
+Fraunces (judul) dan Plus Jakarta Sans (isi), lisensi SIL OFL, ada di `assets/fonts`.
