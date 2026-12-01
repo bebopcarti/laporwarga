@@ -1,16 +1,23 @@
-# LaporWarga (UI + logic)
+# LaporWarga
+
+**AI-Based App: Pengelolaan Pengaduan Warga dan Lingkungan Perumahan.**
+
+## LaporWarga (UI + Logic)
 
 Semua halaman dan logic Flutter. Backend, AI, dan foto asli **belum** tersambung: datanya tiruan di memori.
 
 ## Menjalankan (Flutter 3.35 atau lebih baru)
 
-    flutter create . --platforms=android --project-name laporwarga
-    flutter pub get
-    flutter run
+```bash
+flutter create . --platforms=android --project-name laporwarga
+flutter pub get
+flutter run
+```
 
 `flutter create` hanya menambahkan folder Android yang belum ada.
 
 Akun demo (kata sandi `demo123`): `warga@demo.id` dan `admin@demo.id`.
+
 Data kembali ke awal setiap aplikasi ditutup penuh.
 
 ## Halaman
@@ -21,12 +28,14 @@ Data kembali ke awal setiap aplikasi ditutup penuh.
 
 ## Struktur
 
-    lib/core       tema, widget, animasi
-    lib/data       model, kontrak repository/service, versi tiruan
-    lib/state      controller dan AppDependencies
-    lib/features   halaman
+```text
+lib/core       tema, widget, animasi
+lib/data       model, kontrak repository/service, versi tiruan
+lib/state      controller dan AppDependencies
+lib/features   halaman
+```
 
-## Menyambungkan backend nanti
+## Menyambungkan Backend Nanti
 
 Buat implementasi baru, lalu ganti di `lib/state/app_scope.dart`.
 
@@ -37,7 +46,7 @@ Buat implementasi baru, lalu ganti di `lib/state/app_scope.dart`.
 | AiService | MockAiService | Edge Function analyze-report (Gemini) |
 | PhotoService | DemoPhotoService | image_picker + kompresi |
 
-## Sisa pekerjaan
+## Sisa Pekerjaan
 
 - [ ] `SupabaseAuthRepository`, termasuk memulihkan sesi saat app dibuka
 - [ ] `SupabaseReportRepository`, tabel, trigger timeline, kode laporan dibuat server
@@ -54,4 +63,4 @@ Catatan: aturan akses di versi tiruan hanya contoh. Keamanan sebenarnya harus di
 
 ## Font
 
-Fraunces (judul) dan Plus Jakarta Sans (isi), lisensi SIL OFL, ada di `assets/fonts`.
+Fraunces (judul) dan Plus Jakarta Sans (isi), lisensi
