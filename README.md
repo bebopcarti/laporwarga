@@ -64,3 +64,32 @@ Catatan: aturan akses di versi tiruan hanya contoh. Keamanan sebenarnya harus di
 ## Font
 
 Fraunces (judul) dan Plus Jakarta Sans (isi), lisensi
+
+## Backend Things
+
+1. Install package
+Add @supabase/server to your backend.
+Details:
+npm install @supabase/server
+On Edge Functions you can import it directly, no install needed.
+Code:
+File: Code
+```
+npm install @supabase/server
+```
+
+2. Set environment variables
+Copy these into your environment so your handler can verify users and use supabase-js.
+Details:
+.env
+SUPABASE_URL=https://fhwyxxgbfafjagigdvhg.supabase.co
+SUPABASE_PUBLISHABLE_KEY=sb_publishable_WXPhVmzr7zDrneanoeU5XQ_kyf_0ArZ
+
+3. Install the Supabase Server skill (optional)
+Give AI coding tools instructions for building APIs with @supabase/server.
+Code:
+File: Code
+```
+npx skills add supabase/server
+```
+laporwarga123
